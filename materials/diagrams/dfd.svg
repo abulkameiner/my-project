@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="738" viewBox="0 0 1140 738" role="img">
+<title>Потоки данных основного сценария. Уровень 1</title>
+<defs><marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" fill="#215b76"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#193854">
+<rect x="9.0" y="62.0" width="202" height="76" rx="0" fill="#f3f5f8" stroke="#193854" stroke-width="2.4"/>
+<text x="110" y="107.48" fill="#193854" font-weight="700" font-size="22">Организатор</text>
+<rect x="9.0" y="322.0" width="202" height="76" rx="0" fill="#f3f5f8" stroke="#193854" stroke-width="2.4"/>
+<text x="110" y="367.48" fill="#193854" font-weight="700" font-size="22">Судья</text>
+<rect x="9.0" y="582.0" width="202" height="76" rx="0" fill="#f3f5f8" stroke="#193854" stroke-width="2.4"/>
+<text x="110" y="627.48" fill="#193854" font-weight="700" font-size="22">Зритель</text>
+<rect x="393.0" y="48.0" width="246" height="104" rx="42" fill="#edf5fa" stroke="#193854" stroke-width="2.4"/>
+<text x="516" y="93.98" fill="#193854" font-weight="700" font-size="22">1.0  Создать</text>
+<text x="516" y="120.98" fill="#193854" font-weight="700" font-size="22">сетку</text>
+<rect x="393.0" y="308.0" width="246" height="104" rx="42" fill="#edf5fa" stroke="#193854" stroke-width="2.4"/>
+<text x="516" y="353.98" fill="#193854" font-weight="700" font-size="22">2.0  Записать</text>
+<text x="516" y="380.98" fill="#193854" font-weight="700" font-size="22">результат</text>
+<rect x="393.0" y="568.0" width="246" height="104" rx="42" fill="#edf5fa" stroke="#193854" stroke-width="2.4"/>
+<text x="516" y="613.98" fill="#193854" font-weight="700" font-size="22">3.0  Сформировать</text>
+<text x="516" y="640.98" fill="#193854" font-weight="700" font-size="22">табло</text>
+<polyline points="782,68 1098,68" stroke="#215b76" stroke-width="2.6" fill="none"/>
+<polyline points="782,132 1098,132" stroke="#215b76" stroke-width="2.6" fill="none"/>
+<text x="940" y="107.48" fill="#193854" font-weight="700" font-size="22">D1  Турниры и посев</text>
+<polyline points="782,328 1098,328" stroke="#215b76" stroke-width="2.6" fill="none"/>
+<polyline points="782,392 1098,392" stroke="#215b76" stroke-width="2.6" fill="none"/>
+<text x="940" y="367.48" fill="#193854" font-weight="700" font-size="22">D2  Матчи</text>
+<polyline points="782,588 1098,588" stroke="#215b76" stroke-width="2.6" fill="none"/>
+<polyline points="782,652 1098,652" stroke="#215b76" stroke-width="2.6" fill="none"/>
+<text x="940" y="627.48" fill="#193854" font-weight="700" font-size="22">D3  События</text>
+<polyline points="211,100 393,100" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="301" y="80.80" fill="#193854" font-weight="400" font-size="20">Имена, дата</text>
+<polyline points="639,100 782,100" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="711" y="81.80" fill="#193854" font-weight="400" font-size="20">Состав</text>
+<polyline points="516,152 516,202 861,202 861,328" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="698" y="187.80" fill="#193854" font-weight="400" font-size="20">Пары первого раунда</text>
+<polyline points="983,132 983,261 610,261 610,308" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="775" y="251.80" fill="#193854" font-weight="400" font-size="20">Ревизия, права</text>
+<polyline points="211,360 393,360" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="300" y="344.80" fill="#193854" font-weight="400" font-size="20">Счёт, ключ</text>
+<polyline points="110,138 110,255 426,255 426,308" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="263" y="239.80" fill="#193854" font-weight="400" font-size="20">Правка, причина</text>
+<polyline points="639,342 782,342" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="713" y="325.80" fill="#193854" font-weight="400" font-size="20">Новый счёт</text>
+<polyline points="782,380 639,380" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="708" y="408.80" fill="#193854" font-weight="400" font-size="20">Участники</text>
+<polyline points="610,412 610,467 940,467 940,588" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="783" y="454.80" fill="#193854" font-weight="400" font-size="20">Роль и действие</text>
+<polyline points="1090,392 1090,532 578,532 578,568" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="756" y="517.80" fill="#193854" font-weight="400" font-size="20">Пары, счёт, статусы</text>
+<polyline points="1078,132 1120,132 1120,717 517,717 517,672" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="779" y="703.80" fill="#193854" font-weight="400" font-size="20">Доступ к публикации, названия</text>
+<polyline points="211,603 393,603" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="300" y="586.80" fill="#193854" font-weight="400" font-size="20">ID турнира</text>
+<polyline points="393,640 211,640" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="302" y="670.80" fill="#193854" font-weight="400" font-size="20">Табло</text>
+</g></svg>
