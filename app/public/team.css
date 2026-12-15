@@ -1,0 +1,41 @@
+.collection{max-width:1320px;padding-top:32px;padding-bottom:50px}
+.heading-line{justify-content:space-between;margin:12px 0 26px;gap:14px}
+#total{font-size:.64em;color:var(--dim);font-weight:500;letter-spacing:0}
+.back{display:inline-flex;gap:8px;align-items:center;color:var(--dim);margin:0 0 8px;font-size:14px}
+.back:hover{color:var(--ink)}
+.filter-line{gap:12px;margin:0 0 22px}
+.filter-line .search{background:#fff;flex:1}
+.filter-line input{width:120px}
+#catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.catalog-card,.sheet{border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 6px #15223805;min-width:0}
+.catalog-card{padding:21px;display:flex;flex-direction:column;transition:box-shadow .16s,border-color .16s;overflow-wrap:anywhere}
+.catalog-card:hover{box-shadow:0 4px 18px #1e273312;border-color:#aab2c0}
+.catalog-card h2{margin:19px 0 6px}
+.catalog-card p{color:var(--dim);font-size:14px;min-height:23px}
+.catalog-card p:last-of-type{margin-bottom:20px}
+.card-bottom{margin-top:auto;padding-top:14px;border-top:1px solid #e8ebee;gap:8px;font-size:14px;color:var(--dim)}
+.card-bottom b{color:var(--ink)}
+.team-card .row:first-child>svg{color:#8c96a6}
+.badge{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;font-size:18px;font-weight:750;color:white;letter-spacing:-.6px;background:var(--color)}
+.sport{display:flex;align-items:center;gap:8px;color:#444d5a;font-size:14px;min-width:0;padding-right:10px}
+.sport svg{color:#ea5a28}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:22px;max-width:1120px}
+.collection:has(.columns){max-width:1120px}
+.sheet{padding:24px 27px}
+.sheet h2{font-size:21px;margin-bottom:19px}
+.sheet label{font-size:14px}
+.sheet input{min-width:0}
+.sheet .note{margin-bottom:0}
+.format-info{display:flex;align-items:flex-start;gap:16px;margin-top:18px}
+.format-info svg{color:#dc4b1d;transform:rotate(-90deg)}
+.format-info .note{margin-top:5px}
+#choices{display:flex;align-content:flex-start;gap:7px;flex-wrap:wrap;max-height:160px;overflow:auto}
+.choice{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:8px;background:#f3f5f9;font-size:14px;overflow-wrap:anywhere;max-width:100%;border:1px solid transparent;text-align:left}
+.choice:hover{border-color:#aab4c1}
+.choice.picked{background:#ffede7;color:#ac3510;border-color:#ffcbb9}
+.seed-title{margin-top:20px}
+#entries{font-size:15px;line-height:1.55;resize:vertical}
+.empty-state{color:var(--dim);margin-top:15px}
+#edit .foot{margin-top:24px}
+@media(max-width:840px){.columns{grid-template-columns:100%}.collection{padding-top:18px}.sheet{padding:18px}.filter-line{flex-wrap:wrap;gap:8px}.filter-line .search{width:100%;flex:auto}.heading-line{flex-wrap:wrap}.heading-line .btn{font-size:13px;padding:7px 10px}.sheet .search{flex:1}.sheet .pair{display:block}.seed-title .btn{font-size:12px}.catalog-card{padding:18px}}
+

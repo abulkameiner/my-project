@@ -1,0 +1,24 @@
+/AGENTS.md
+/.claude/
+/.codex/
+/задания/
+/референс/
+/design/
+/tmp/
+/tools/compare.cjs
+*.zip
+!/К сдаче/ПЗ 13 — 1.0 — 2026-12-14.zip
+node_modules/
+__pycache__/
+*.pyc
+.env*
+*.log
+*.sqlite*
+*.db
+**/data/
+**/backups/
+Thumbs.db
+.DS_Store
+/app/public/photos/cs2.jpg
+/app/public/photos/dota2.jpg
+/app/public/photos/rocketleague.jpg

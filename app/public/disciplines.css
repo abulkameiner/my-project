@@ -1,0 +1,47 @@
+.discipline-groups,.sport-presets{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.discipline-groups{margin-bottom:16px}
+.discipline-groups button,.sport-presets button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:14px;font-weight:600;transition:background .15s,border-color .15s}
+.discipline-groups button span{font-size:12px;opacity:.8}
+.discipline-groups button:disabled{opacity:.52;cursor:default}
+.discipline-groups button:enabled:hover,.sport-presets button:hover{border-color:var(--orange)}
+.discipline-groups button[aria-pressed=true],.sport-presets button[aria-pressed=true]{color:var(--onAccent,#101116);background:var(--orange);border-color:var(--orange)}
+.discipline-field{margin:0 0 18px}
+.discipline-field .field{margin-bottom:10px}
+.sport-presets+.sport-presets{margin-top:7px}
+.sport-presets span{min-width:82px;font-size:13px;font-weight:500;color:var(--dim)}
+.sport-presets button{font-size:13px;padding:6px 10px}
+#sports{max-width:min(100%,290px)}
+[data-page=tournaments] #catalog{grid-template-columns:repeat(3,minmax(0,1fr))}
+.catalog-card.tournament-card{--inset:20px;padding:var(--inset);overflow:hidden}
+.tournament-card .sport-banner{width:calc(100% + 2 * var(--inset));margin:calc(-1 * var(--inset)) calc(-1 * var(--inset)) var(--inset);aspect-ratio:2.45;object-fit:cover;display:block}
+.tournament-card[data-discipline=cs2] .sport-banner{object-position:right center}
+.tournament-card[data-discipline=volleyball] .sport-banner{object-position:center 36%}
+.tournament-card[data-discipline=basketball] .sport-banner{object-position:center 38%}
+.tournament-card .sport{font-weight:600}
+.tournament-card .sport svg{color:var(--orange)}
+.tournament-card .card-bottom{font-size:13px}
+.tournament-card h2{margin:12px 0 6px}
+.tournament-card p:last-of-type{margin-bottom:15px}
+.tournament-card:focus-visible,.team-card:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.empty-state{grid-column:1/-1}
+.empty-state button{margin-top:14px}
+@media(max-width:1060px){
+ [data-page=tournaments] #catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:690px){
+ [data-page=tournaments] #catalog{grid-template-columns:minmax(0,1fr)}
+ .catalog-card.tournament-card{--inset:16px}
+ .discipline-groups{gap:4px;margin-bottom:12px}
+ .discipline-groups button{font-size:13px;padding:9px 5px;flex:1;gap:5px}
+ .discipline-groups button[data-group=esports]{flex:1.55}
+ #sports,#state{flex:1;max-width:none;font-size:14px}
+ #sports:only-of-type{width:100%}
+ .sport-presets{gap:5px}
+ .sport-presets span{width:100%}
+ .sport-presets button{padding:9px 5px;flex:auto}
+ .tournament-card .sport{font-size:13px;gap:5px}
+ .tournament-card .tag{font-size:11px;padding:5px 8px}
+}
+@media(min-width:841px) and (max-width:980px){
+ .sport-presets button{padding:6px}
+}
