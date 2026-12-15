@@ -2,12 +2,14 @@
 /.claude/
 /.codex/
 /задания/
+/новые задания/
 /референс/
 /design/
 /tmp/
 /tools/compare.cjs
 *.zip
 !/К сдаче/ПЗ 13 — 1.0 — 2026-12-14.zip
+!/К сдаче/Защита 1.1/Комплект 1.1.zip
 node_modules/
 __pycache__/
 *.pyc
