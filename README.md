@@ -1,6 +1,10 @@
 # 2much competition
 
-**Авторы проекта** · [@abulkameiner](https://github.com/abulkameiner) · [@sleepfool](https://github.com/sleepfool) · [@Kaemov](https://github.com/Kaemov)
+**Авторы проекта**
+
+<a href="https://github.com/abulkameiner"><img src="https://avatars.githubusercontent.com/u/275467487?s=96" width="40" height="40" alt="Профиль abulkameiner"></a> &nbsp;<a href="https://github.com/Kaemov"><img src="https://avatars.githubusercontent.com/u/196113575?s=96" width="40" height="40" alt="Профиль Kaemov"></a> &nbsp;<a href="https://github.com/slepfool"><img src="https://avatars.githubusercontent.com/u/332918772?s=96" width="40" height="40" alt="Профиль slepfool"></a>
+
+[@abulkameiner](https://github.com/abulkameiner) · [@Kaemov](https://github.com/Kaemov) · [@slepfool](https://github.com/slepfool)
 
 Турнирная сетка и живой счёт для спортивных и киберспортивных соревнований на выбывание. Организатор собирает от 2 до 64 участников, судья ведёт счёт, зрители следят за табло. Если судья ошибся, организатор видит, какие матчи придётся переиграть, ещё до подтверждения правки.
 
