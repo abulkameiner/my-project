@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1021"
+     viewBox="0 0 1120 1021" role="img" aria-labelledby="title desc"
+     font-family="Arial, sans-serif">
+  <title id="title">Компоненты серверного приложения</title>
+  <desc id="desc">Контейнер C2 содержит K1–K5. Связи показывают работу браузера с HTTP-интерфейсом, управление турниром, пересчёт, запись, чтение и SQL-доступ к хранилищу.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10"
+            markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#315471"/>
+    </marker>
+  </defs>
+<rect x="0" y="0" width="1120" height="1021" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="39" y="43" fill="#142e48" font-size="32" font-weight="700" text-anchor="start">Компоненты серверного приложения</text>
+<text x="1081" y="42" fill="#97500f" font-size="21" font-weight="700" text-anchor="end">C4 · L3</text>
+<path d="M 39 62 L 1081 62" fill="none" stroke="#9db1c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="39" y="199" width="1042" height="551" rx="12" fill="#f3f7fa" stroke="#315471" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="1062" y="223" fill="#41627b" font-size="19" font-weight="700" text-anchor="end">C2 · Серверное приложение [контейнер: Node.js]</text>
+<rect x="362" y="84" width="396" height="88" rx="12" fill="#e8eff5" stroke="#315471" stroke-width="2"/>
+<text x="378" y="113" fill="#142e48" font-size="24" font-weight="700" text-anchor="start">C1 · Браузерное приложение</text>
+<text x="378" y="136" fill="#41627b" font-size="17" font-weight="400" text-anchor="start">Контейнер · HTML, CSS, JavaScript</text>
+<rect x="367" y="240" width="386" height="112" rx="12" fill="#142e48" stroke="#315471" stroke-width="2"/>
+<text x="383" y="269" fill="#ffffff" font-size="24" font-weight="700" text-anchor="start">K1 · HTTP-интерфейс и права</text>
+<text x="383" y="292" fill="#e8eff5" font-size="17" font-weight="400" text-anchor="start">Компонент · Node.js</text>
+<text x="383" y="319" fill="#ffffff" font-size="19" font-weight="400" text-anchor="start">Проверяет роль, направляет запрос.</text>
+<rect x="62" y="417" width="290" height="126" rx="12" fill="#e8eff5" stroke="#315471" stroke-width="2"/>
+<text x="78" y="446" fill="#142e48" font-size="24" font-weight="700" text-anchor="start">K2 · Турниры и посев</text>
+<text x="78" y="469" fill="#41627b" font-size="17" font-weight="400" text-anchor="start">Компонент · Node.js</text>
+<text x="78" y="496" fill="#142e48" font-size="19" font-weight="400" text-anchor="start">Ведёт каталог и публикацию,</text>
+<text x="78" y="520" fill="#142e48" font-size="19" font-weight="400" text-anchor="start">создаёт турнир и список.</text>
+<rect x="415" y="417" width="290" height="126" rx="12" fill="#e8eff5" stroke="#315471" stroke-width="2"/>
+<text x="431" y="446" fill="#142e48" font-size="24" font-weight="700" text-anchor="start">K4 · Фиксация счёта</text>
+<text x="431" y="469" fill="#41627b" font-size="17" font-weight="400" text-anchor="start">Компонент · Node.js</text>
+<text x="431" y="496" fill="#142e48" font-size="19" font-weight="400" text-anchor="start">Проверяет ревизию, пишет</text>
+<text x="431" y="520" fill="#142e48" font-size="19" font-weight="400" text-anchor="start">результат и историю.</text>
+<rect x="768" y="417" width="290" height="126" rx="12" fill="#e8eff5" stroke="#315471" stroke-width="2"/>
+<text x="784" y="446" fill="#142e48" font-size="24" font-weight="700" text-anchor="start">K5 · Чтение и экспорт</text>
+<text x="784" y="469" fill="#41627b" font-size="17" font-weight="400" text-anchor="start">Компонент · Node.js</text>
+<text x="784" y="496" fill="#142e48" font-size="19" font-weight="400" text-anchor="start">Формирует табло, историю</text>
+<text x="784" y="520" fill="#142e48" font-size="19" font-weight="400" text-anchor="start">и протокол CSV.</text>
+<rect x="285" y="622" width="383" height="112" rx="12" fill="#e8eff5" stroke="#315471" stroke-width="2"/>
+<text x="301" y="651" fill="#142e48" font-size="24" font-weight="700" text-anchor="start">K3 · Сетка и пересчёт</text>
+<text x="301" y="674" fill="#41627b" font-size="17" font-weight="400" text-anchor="start">Компонент · Node.js</text>
+<text x="301" y="701" fill="#142e48" font-size="19" font-weight="400" text-anchor="start">Строит сетку и пересчитывает ветвь.</text>
+<rect x="62" y="824" width="996" height="103" rx="12" fill="#e8eff5" stroke="#315471" stroke-width="2"/>
+<text x="78" y="853" fill="#142e48" font-size="24" font-weight="700" text-anchor="start">C3 · Хранилище турниров</text>
+<text x="78" y="876" fill="#41627b" font-size="17" font-weight="400" text-anchor="start">Контейнер данных · SQLite</text>
+<text x="78" y="903" fill="#142e48" font-size="19" font-weight="400" text-anchor="start">Хранит команды, турниры, участников, матчи и события.</text>
+<path d="M 560 172 L 560 239" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="574" y="187" fill="#142e48" font-size="18" font-weight="700" text-anchor="start">L9 · Отправляет запросы · HTTP, JSON, CSV</text>
+<path d="M 472 352 L 472 380 L 207 380 L 207 416" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="223" y="369" fill="#142e48" font-size="19" font-weight="700" text-anchor="start">L10 · Передаёт команды</text>
+<path d="M 560 352 L 560 416" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="573" y="403" fill="#142e48" font-size="19" font-weight="700" text-anchor="start">L11 · Пишет счёт</text>
+<path d="M 655 352 L 655 380 L 913 380 L 913 416" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="675" y="369" fill="#142e48" font-size="19" font-weight="700" text-anchor="start">L12 · Запрашивает снимок</text>
+<path d="M 230 543 L 230 590 L 367 590 L 367 621" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="242" y="579" fill="#142e48" font-size="19" font-weight="700" text-anchor="start">L13 · Передаёт посев</text>
+<path d="M 518 543 L 518 621" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="530" y="579" fill="#142e48" font-size="17" font-weight="700" text-anchor="start">L14 · Запрашивает</text>
+<text x="530" y="601" fill="#142e48" font-size="17" font-weight="700" text-anchor="start">пересчёт</text>
+<path d="M 109 543 L 109 823" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="122" y="781" fill="#142e48" font-size="19" font-weight="700" text-anchor="start">L15 · SQL</text>
+<text x="122" y="805" fill="#142e48" font-size="18" font-weight="400" text-anchor="start">Пишет каталог и посев</text>
+<path d="M 365 734 L 365 823" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="378" y="781" fill="#142e48" font-size="19" font-weight="700" text-anchor="start">L16 · SQL</text>
+<text x="378" y="805" fill="#142e48" font-size="18" font-weight="400" text-anchor="start">Пишет сетку</text>
+<path d="M 694 543 L 694 823" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="707" y="781" fill="#142e48" font-size="19" font-weight="700" text-anchor="start">L17 · SQL</text>
+<text x="707" y="805" fill="#142e48" font-size="18" font-weight="400" text-anchor="start">Фиксирует журнал</text>
+<path d="M 909 543 L 909 823" fill="none" stroke="#315471" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="922" y="781" fill="#142e48" font-size="19" font-weight="700" text-anchor="start">L18 · SQL</text>
+<text x="922" y="805" fill="#142e48" font-size="18" font-weight="400" text-anchor="start">Читает данные</text>
+<rect x="39" y="941" width="1042" height="72" rx="10" fill="#f3f7fa" stroke="none" stroke-width="2"/>
+<text x="54" y="967" fill="#41627b" font-size="18" font-weight="400" text-anchor="start">Рамка — C2, K1–K5 — компоненты внутри общего процесса. Технологии предварительные.</text>
+<text x="54" y="991" fill="#41627b" font-size="18" font-weight="400" text-anchor="start">Стрелка — инициированное действие. Доступ к C3 — SQL через node:sqlite.</text>
+</svg>

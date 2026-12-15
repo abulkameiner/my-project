@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="690" viewBox="0 0 1080 690" role="img">
+<title>Проведение турнира от посева до публикации итога</title>
+<defs><marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" fill="#215b76"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#193854">
+<rect x="8" y="10" width="1064" height="670" rx="0" fill="white" stroke="#193854" stroke-width="2.4"/>
+<polyline points="8,225 1072,225" stroke="#215b76" stroke-width="2.6" fill="none"/>
+<polyline points="8,450 1072,450" stroke="#215b76" stroke-width="2.6" fill="none"/>
+<polyline points="70,10 70,680" stroke="#215b76" stroke-width="2.6" fill="none"/>
+<text transform="translate(46,118) rotate(-90)" font-size="23" font-weight="700">Организатор</text>
+<text transform="translate(46,335) rotate(-90)" font-size="23" font-weight="700">Судья</text>
+<text transform="translate(46,564) rotate(-90)" font-size="23" font-weight="700">Зритель</text>
+<circle cx="120" cy="119" r="22" fill="white" stroke="#193854" stroke-width="2.5"/>
+<rect x="184.0" y="66.5" width="204" height="105" rx="14" fill="#edf5fa" stroke="#193854" stroke-width="2.4"/>
+<text x="286" y="99.48" fill="#193854" font-weight="700" font-size="22">Проверить</text>
+<text x="286" y="126.48" fill="#193854" font-weight="700" font-size="22">посев, открыть</text>
+<text x="286" y="153.48" fill="#193854" font-weight="700" font-size="22">турнир</text>
+<polyline points="142,119 184,119" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<polyline points="388,119 434,119 434,335 483,335" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="483.0" y="291.0" width="194" height="88" rx="14" fill="#edf5fa" stroke="#193854" stroke-width="2.4"/>
+<text x="580" y="328.98" fill="#193854" font-weight="700" font-size="22">Завершить</text>
+<text x="580" y="355.98" fill="#193854" font-weight="700" font-size="22">матч</text>
+<path d="M765 297 l38 38 -38 38 -38 -38 Z" stroke="#193854" fill="#fff1df" stroke-width="2.5"/>
+<text x="765" y="347.92" fill="#193854" font-weight="700" font-size="38">×</text>
+<text x="700" y="278.14" fill="#193854" font-weight="700" font-size="21">Финал?</text>
+<polyline points="677,335 727,335" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<polyline points="765,373 765,410 580,410 580,379" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="678" y="437.46" fill="#193854" font-weight="400" font-size="19">Нет, следующая пара</text>
+<polyline points="765,297 765,119 800,119" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="791" y="207.46" fill="#193854" font-weight="700" font-size="19">Да</text>
+<rect x="800.0" y="73.0" width="232" height="92" rx="14" fill="#edf5fa" stroke="#193854" stroke-width="2.4"/>
+<text x="916" y="112.98" fill="#193854" font-weight="700" font-size="22">Сверить итог</text>
+<text x="916" y="139.98" fill="#193854" font-weight="700" font-size="22">и выгрузить CSV</text>
+<polyline points="916,165 916,557 855,557" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<rect x="597.0" y="510.0" width="258" height="94" rx="14" fill="#edf5fa" stroke="#193854" stroke-width="2.4"/>
+<text x="726" y="550.98" fill="#193854" font-weight="700" font-size="22">Увидеть чемпиона</text>
+<text x="726" y="577.98" fill="#193854" font-weight="700" font-size="22">на табло</text>
+<circle cx="516" cy="557" r="22" fill="white" stroke="#193854" stroke-width="6"/>
+<polyline points="597,557 541,557" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
+<text x="516" y="618.80" fill="#193854" font-weight="400" font-size="20">Итог виден</text>
+<text x="145" y="198.46" fill="#193854" font-weight="400" font-size="19">Список готов</text>
+</g></svg>
