@@ -8,13 +8,13 @@ const output=path.join(root,'К сдаче');
 const pdfDir=path.join(output,'Практические');
 fs.mkdirSync(pdfDir,{recursive:true});
 const md=id=>fs.readFileSync(path.join(root,'materials',id+'.md'),'utf8').replace(/\r\n/g,'\n').trim();
-const numbers=[5,10,10,7,7,7,7,7,7,6,7,8,6,5];
+const numbers=[5,10,10,7,7,7,7,7,7,6,7,8,6,5,6,6];
 const part=(source,a,b)=>{if(!source.includes(a)||!source.includes(b))throw Error(a);return source.slice(source.indexOf(a)+a.length,source.indexOf(b)).trim();};
 function tasks(){
  const summary=md('outcomes').split('## 9. Подготовка')[0].replace('## 8. Риски','### 8. Риски').replace('{{iso}}','Сопоставление приведено в части Б бланка 4.');
  return numbers.map((n,i)=>{
   const k=String(i+1).padStart(2,'0'),id='p'+k;
-  const input=md(id).replace('{{summary13}}',summary).replace(/\{\{(registry|glossary|iso|versions|questions)\}\}/g,(_,name)=>md(name));
+  const input=md(id).replace('{{summary13}}',summary).replace(/\{\{(registry|glossary|iso|versions|questions|changes15)\}\}/g,(_,name)=>md(name));
   const split=input.indexOf('\n'),title=input.slice(2,split);
   const forms=[...input.matchAll(/^## Бланк (\d+)\./gm)].map(x=>Number(x[1]));
   if(forms.length!==n||forms.some((v,j)=>v!==j+1))throw Error('Проверить нумерацию '+id+' '+forms);
@@ -55,15 +55,27 @@ async function run(){
  try{
   const parts=tasks();
   const back='<a class="return" href="#contents">К содержанию</a>';
-  const all='Практические занятия 1–14';
+  const all='Практические занятия 1–16';
   if(!process.argv.includes('--draft')){
-   const cover=titlePage('Практические занятия №1–14','Организация турниров на выбывание, ведение счёта и пересчёт результатов');
+   const current=(title,topic)=>titlePage(title,topic).replace('Версия 1.0<br>14 декабря','Комплект 1.2<br>15 декабря');
+   const cover=current('Практические занятия №1–16','Организация турниров на выбывание, ведение счёта и пересчёт результатов');
    await save(all,cover+contents(parts)+parts.map(section).join('')+back,true);
-   for(const p of parts)await save('Практические/ПЗ '+p.k,titlePage('Практическое занятие №'+Number(p.k),p.title.split('. ').slice(1).join('. '))+section(p));
-   await save('Доклад и разбор проекта',render(md('speech')+'\n\n# Вопросы комиссии\n\n'+md('questions')+'\n\n'+md('verification')));
-   await save('Вопросы комиссии',render('# Вопросы комиссии\n\n2much competition. ЭФБО-16-25. Аналитическая записка версии 1.0 от 14.12.2026.\n\n'+md('questions')));
+   for(const p of parts.filter(p=>['01','02','15','16'].includes(p.k))){
+    const first=Number(p.k)<3;
+    const title=first?'Практическая работа №1.'+Number(p.k):'Практическое занятие №'+p.k;
+    const page=current(title,p.title.split('. ').slice(1).join('. '));
+    await save('Практические/ПЗ '+p.k,(first?page.replace('«Проектная деятельность»','«Основы проектной деятельности»'):page)+section(p));
+   }
+   await save('Защита 1.1/Доклад',render(md('defense')));
+   const captions=['Начальное состояние. Финал сыгран, победил «Вектор». Открываем матч №1.',
+    'Шаги 2–3а. «Орбита» занимает место в матче №5. Результаты №5 и №7 придётся сбросить.',
+    'Шаги 4–5. После подтверждения №5 готов к игре, №7 ожидает победителя. №6 сохранил результат 3:0.',
+    'UC6. В истории есть причина исправления, прежний и новый счёт и номера сброшенных матчей.',
+    'После повторных №5 и №7 победила «Орбита». Этот показ не подтверждает доступность за четыре часа.'];
+   const demo=captions.map((text,i)=>`<section><h1>${i+1}. ${text}</h1><img alt="Кубок кампуса" src="data:image/png;base64,${fs.readFileSync(path.join(root,'tmp/qa/show'+(i+1)+'.png')).toString('base64')}"></section>`).join('');
+   await save('Защита 1.1/Показ прототипа','<style>@page{size:A4 landscape;margin:12mm}h1{font-size:15pt}section{text-align:center}section img{width:100%;height:151mm;object-fit:contain}</style>'+demo);
   }
-  if(reportParts)await save('Практические/ПЗ 10 — Записка 0.1',draft()+back);
+  if(process.argv.includes('--draft'))await save('Практические/ПЗ 10 — Записка 0.1',draft()+back);
  }finally{await browser.close();}
 }
 module.exports={tasks};

@@ -187,17 +187,36 @@ function reportParts(){
   if(titles.length!==13) throw new Error('Ведомость должна включать записку и 12 приложений');
   return chapters.concat(parts.map((body,i)=>({id:`appendix-${i+1}`,title:`Приложение ${i+1}. ${titles[i+1]}`,body})));
 }
+function defenseParts(){
+  const parts=reportParts();
+  const part=id=>parts.find(p=>p.id===id);
+  const info=part('info');
+  info.body=info.body.replace('Версия 1.0 от 14.12.2026 подготовлена для предзащиты','Версия 1.1 от 15.12.2026 подготовлена для защиты')
+    .replace('Все 13 позиций включены в редакцию 1.0 от 14.12.2026','Все 13 позиций включены в редакцию 1.1 от 15.12.2026')
+    .replace(/После фиксации сохраняем исходный снимок\.[^\n]*/,md('changes15')+'\n\nНовая редакция подготовлена на основе собственных находок. Зафиксированная версия 1.0 сохранена отдельно. Независимая сверка участниками и передача преподавателю пока не подтверждены.');
+  for(const [key,reason] of [['—','З2–З6, условия пилота и новые проверки'],['2','З5, последствия смены победителя'],['10','З4, измерение простоя']]){
+    info.body=info.body.replace(new RegExp('^(\\| '+key+' \\| [^|]+\\| )1\\.0 \\| [^|]+','m'),'$11.1 | ПЗ №15. '+reason+' ');
+  }
+  part('section-6').body=part('section-6').body.replace('Испытания двух клиентов, ошибка перед COMMIT и задержка табло требуют протокола','Конфликт, откат и задержка проверены локально. См. раздел 9, прогоны 14 и 15 декабря')
+    .replace('Другой формат выбывания, несколько писателей либо измеренное нарушение НФТ1 из-за конкуренции','П5 сохраняет общий номер даже для разных матчей. При 409 ввод повторяют. Пересмотр при нескольких серверах записи, смене формата либо измеренном нарушении НФТ1 из-за очереди');
+  part('section-7').body+='\n\nДля НФТ5 считаем суммарную длительность объединения интервалов недоступности записи или табло в окне 240 минут. Пересечение учитываем один раз. До четырёхчасовой пробы результат не подтверждён. Независимый носитель также не проверен. Иных расхождений при сверке редакции 1.1 не выявлено.';
+  part('section-8').body=part('section-8').body.replace('## 8.4.', 'До ответа организатора о допустимой потере и проверки независимой копии используем только тестовые данные. Вопрос В2 остаётся открытым.\n\n## 8.4.');
+  part('section-9').body+='\n\n'+md('revision');
+  part('appendix-2').body+='\n\n## Пример UC5/3а, редакция 1.1\n\nПри смене победителя №1 до подтверждения организатор видит номер ревизии, нового участника первой позиции №5, сброс №5 и №7 и сообщение о повторном определении чемпиона. №6 сохраняется. Если исправлен сам финал, в предпросмотре назван новый чемпион. При сохранении победителя зависимые результаты остаются в силе.';
+  part('appendix-10').body=part('appendix-10').body.replace('4 ч наблюдать чтение/запись и суммировать простои','за 240 минут объединить интервалы отказов записи и табло. Порог 12 минут').replace('Внутренние тесты: 19/19','Прогон 14.12.2026 — 19/19').concat('\n\nДля НФТ5 открываем интервал при отказе операции и закрываем после успешного повтора. Отсекаем время вне окна, объединяем пересечения и считаем длину объединения. Пример 20–26 и 24–29 даёт 9 минут. Это расчётный пример. Новые результаты испытаний см. в разделе 9.');
+  return parts;
+}
 async function generate(){
-  const output = path.join(root,'К сдаче');
+  const output = path.join(root,'К сдаче','Защита 1.1');
   fs.mkdirSync(output,{recursive:true});
   const file = path.join(output,'Аналитическая записка');
-  const parts = reportParts();
+  const parts = defenseParts();
   const toc = `<nav id="contents" class="toc" aria-label="Содержание"><h1>Содержание</h1>${parts.map(o=>
     `<a href="#${o.id}"><span>${esc(o.title)}</span><span class="leader"></span><span class="folio" data-page-title="${esc(o.title)}"></span></a>`).join('\n')}</nav>`;
   const body = titlePage('Аналитическая записка','Система проведения турниров на выбывание с интерактивной сеткой и пересчётом результатов')+
     parts.map((o,i)=> `${i===1?toc:''}<section id="${o.id}"><h1>${esc(o.title)}</h1>\n${render(o.body)}</section>`).join('\n')+
     '<a class="return" href="#contents">К содержанию</a>';
-  const html = documentHtml('Аналитическая записка. 2much competition',body);
+  const html = documentHtml('Аналитическая записка. 2much competition',body.replace('Версия 1.0<br>14 декабря','Версия 1.1 для защиты<br>15 декабря'));
   const browser = await chromium.launch({channel:'chrome',headless:true});
   try {
     const result = await toPDF(browser,html, file+'.pdf');
@@ -206,6 +225,6 @@ async function generate(){
     console.log(bookmarks.map(b=>`${b.page}  ${b.title}`).join('\n'));
   } finally {await browser.close();}
 }
-module.exports = {render, titlePage, documentHtml, toPDF, pdfBookmarks, reportParts};
+module.exports = {render, titlePage, documentHtml, toPDF, pdfBookmarks, reportParts, defenseParts};
 if (require.main===module) generate().catch(error=>{console.error(error);process.exitCode=1;});
 
