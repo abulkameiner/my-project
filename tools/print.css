@@ -1,0 +1,92 @@
+@page {
+  size: A4;
+  margin: 20mm 15mm 20mm 30mm;
+  @bottom-center { content: counter(page); font: 12pt "Times New Roman", serif }
+}
+@page:first { @bottom-center { content: none } }
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #000;
+  background: #fff;
+  font: 12pt/1.5 "Times New Roman", Times, serif;
+  overflow-wrap: anywhere;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1,h2,h3,h4 { margin: 12pt 0 6pt; break-after: avoid; line-height: 1.24; text-wrap: pretty; }
+h1 { margin: 0 0 12pt; font-size: 16pt; break-before: page; }
+h2 { font-size: 14pt }
+h3 { font-size: 13pt }
+h4 { font-size: 12pt }
+p { text-indent: 12.5mm; text-align: justify; margin: 0 0 5pt; orphans: 2; widows: 2; }
+ul,ol { margin: 4pt 0 8pt; padding-left: 8mm }
+li { margin-bottom: 3pt; orphans: 2; widows: 2; }
+li p,td p,th p,blockquote p { text-indent: 0; text-align: left; }
+a { color: inherit; text-decoration-thickness: .5pt; text-underline-offset: .12em }
+strong { font-weight: 700 }
+code { font: inherit; font-style: italic }
+pre { margin: 4pt 0; white-space: pre-wrap; font: inherit; }
+blockquote { border-left: 1.25pt solid #646464; padding: 0 0 0 5mm; margin: 8pt 0 }
+table { width: 100%; margin: 6pt 0 9pt; border-collapse: collapse; line-height: 1.15; font-size: 12pt; }
+thead { display: table-header-group; break-after: avoid; }
+tbody tr:first-child { break-before: avoid; }
+tr { break-inside: avoid; }
+td,th { text-align: left; vertical-align: top; border: .5pt solid #878787; padding: 3pt 4pt; }
+th { background: #e9ebee; font-weight: bold; }
+figure { margin: 6pt 0 10pt; break-inside: avoid; text-align: center; }
+img { max-width: 100%; }
+figure img { width: 100%; height: auto; max-height: 208mm; object-fit: contain; display: block; }
+figcaption { line-height: 1.2; text-align: center; margin: 6pt 0 0; break-before: avoid; }
+.cover { height: 251mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }
+.cover .course { margin-top: 10mm; font-size: 14pt; }
+.cover .title { font-size: 20pt; line-height: 1.25; font-weight: bold; margin: 10pt auto; }
+.cover .subject { font-size: 17pt; margin-top: 12pt; }
+.cover .topic { font-size: 14pt; max-width: 135mm; margin: 8pt auto; }
+.cover .people { text-align: left; margin-left: auto; }
+.cover .edition { line-height: 1.5; }
+.toc { break-before: page; break-after: page; }
+.toc a { display: flex; text-decoration: none; align-items: baseline; gap: .3em; margin: 0 0 1.5pt; line-height: 1.38; break-inside: avoid; }
+.toc .leader { flex: 1; border-bottom: .6pt dotted #999; }
+.toc .folio { text-align: right; min-width: 2em; font-variant-numeric: tabular-nums; }
+.toc .annex { font-weight: 700; margin: 9pt 0 3pt; }
+#appendix-9 li { break-inside: avoid; list-style: none; margin-bottom: 6pt; }
+#appendix-9 ul { padding-left: 0 }
+#appendix-10 table:first-of-type :is(td, th):last-child { text-align: center; }
+#appendix-3 :is(td,th) { padding: 2pt 3pt; line-height: 1.08; }
+#appendix-3 :is(h2,h3) { margin-top: 8pt; margin-bottom: 4pt; }
+#appendix-3 table { margin: 4pt 0 6pt; }
+#appendix-3 figure { margin-top: 0 }
+#appendix-3 figcaption { margin-top: 2pt }
+#appendix-5 h2 { margin-top: 8pt; }
+#appendix-5 figure { margin: 0 auto 6pt; }
+#section-7 p:has(strong:first-child) { break-before: page; break-after: avoid; }
+#info table:last-of-type,
+#appendix-8 table:last-of-type, #appendix-10 table:last-of-type,
+#appendix-11 table:last-of-type { break-inside: avoid; }
+#appendix-8 h2:last-of-type + p { break-after: avoid; }
+#appendix-10 :is(th,td) { line-height: 1.12; padding: 2.4pt 3pt; }
+#appendix-11 h2:last-of-type { break-before: page; }
+.return { display: none; }
+@media screen {
+  html { background: #e9ebee; scroll-padding-top: 1rem; }
+  body { margin: 28px auto; max-width: 210mm; width: 100%; padding: 20mm 15mm 20mm 30mm; box-shadow: 0 1px 5px #1a2a3a22; }
+  h1:not(:first-child), section:not(.cover), .toc { margin-top: 16mm; padding-top: 8mm; border-top: 1px solid #ccd1d7; }
+  .cover { height: min(250mm, 89vh); min-height: 145mm; }
+  a { color: #194678 }
+  a:hover { color: #903e00; text-decoration: underline; }
+  .return { display: block; position: fixed; right: 12px; bottom: 12px; padding: 6px 12px; background: white; border: 1px solid #ccd1d7; border-radius: 6px; font-size: 15px; }
+}
+@media screen and (max-width: 820px) {
+  body { margin: 0; padding: 6vw 4vw; }
+  table { display: block; overflow-x: auto; }
+  td,th { min-width: 6em; }
+  td:first-child, th:first-child { min-width: 4em; }
+  p { text-align: left; text-indent: 0; }
+  .cover .title { font-size: 18pt; }
+}
+@media print {
+  .screen-only { display: none; }
+  html, body { width: auto; height: auto; }
+  section > h1:first-child { margin-top: 0 }
+}

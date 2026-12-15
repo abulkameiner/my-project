@@ -1,0 +1,11 @@
+{
+  "name": "competition-course-tools",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "playwright": "1.62.1",
+    "marked": "17.0.5",
+    "pdf-lib": "1.17.1",
+    "lucide": "1.8.0"
+  }
+}
