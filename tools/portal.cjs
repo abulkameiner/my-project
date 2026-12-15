@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
 const {pathToFileURL,fileURLToPath}=require('node:url');
 const root=path.resolve(__dirname,'..');
 const output=path.join(root,'Старт.html');
-const titles=['Выбор проекта','Аналоги и аудитория','Сценарии использования','Контекст C4','Контейнеры C4','Компоненты C4','Модель данных','Выбор технологий','Архитектурное решение','Структура записки','Трассируемость','Архитектурные риски','Подготовка проекта','Предзащита'];
+const titles=['Карточка проекта и показатели','Структура работ и риски','Сценарии использования','Контекст C4','Контейнеры C4','Компоненты C4','Модель данных','Выбор технологий','Архитектурное решение','Структура записки','Трассируемость','Архитектурные риски','Подготовка проекта','Предзащита','Уточнение решений','Защита проекта'];
 const samples=[['match-centre','Матч-центр'],['cs2','CS2'],['dota2','Dota 2'],['cs-violet','Фиолетовая тема'],['multi','Табло'],['sports-catalog','Каталог'],['counter','Судья'],['match-mobile','Телефон']];
 const sampleLinks=samples.map(([file,label],i)=>`<button data-photo="${file}" aria-pressed="${i===0}">${label}</button>`).join('');
 const tasks=titles.map((title,i)=>{const n=String(i+1).padStart(2,'0');return `<a class="item" href="К сдаче/Практические/ПЗ ${n}.pdf"><b>${n}</b>${title}<small>PDF</small></a>`;}).join('');
@@ -20,16 +20,19 @@ main{display:grid;grid-template-columns:42fr 58fr;align-items:center;gap:5%;padd
 @media(max-width:910px){main{grid-template-columns:1fr;gap:25px;padding-top:24px}.grid{grid-template-columns:1fr}.box{padding:16px}.box p{margin:8px 0 13px}.tablist{gap:2px}.tablist button{font-size:12px;padding:7px}.practices{grid-template-columns:1fr}header{gap:5px}.action{font-size:14px;gap:12px}body{padding:0 5vw}}
 @media(prefers-reduced-motion:no-preference){button,.primary,.item{transition:transform .14s,background .16s,color .16s}button:active,.primary:active{transform:scale(.97)}.item:hover{transform:translateX(4px)}}
 </style></head>
-<body><header><strong><em>2</em>much competition</strong><span>ЭФБО-16-25 &nbsp; / &nbsp; Проектная деятельность &nbsp; / &nbsp; Приложение 1.1</span></header>
+<body><header><strong><em>2</em>much competition</strong><span>ЭФБО-16-25 &nbsp; / &nbsp; Проектная деятельность &nbsp; / &nbsp; Приложение 1.2</span></header>
 <main><article><div class="step">Киберспорт и спорт</div><h1>Турнирная сетка<br>и живой счёт</h1>
 <p>Организатор формирует пары, судья ведёт счёт, зрители следят за табло. При исправлении результата организатор заранее видит, какие матчи придётся переиграть.</p>
-<div class="action"><a class="primary" href="К сдаче/Практические занятия 1–14.html">Практические №1–14</a><a href="К сдаче/Защита.html">Показать слайды</a></div>
+<div class="action"><a class="primary" href="К сдаче/Практические занятия 1–16.html">Практические №1–16</a><a href="К сдаче/Защита 1.1/Защита.html">Показать слайды</a></div>
 <div class="hint">Для запуска приложения откройте <code>app/start.cmd</code> в Проводнике Windows. Нужен Node.js 24 или новее. Когда сервер запустится, откроется <a href="http://127.0.0.1:3210/tournaments.html">список турниров</a>.</div></article>
 <figure><a id="zoom" class="img" href="К сдаче/Экраны/match-centre.png"><img alt="Матч-центр и выбор текущей игры" id="shot" src="К сдаче/Экраны/match-centre.png"></a><div class="tablist">${sampleLinks}</div></figure></main>
 <div class="grid">
-<section class="box"><h3>Практические занятия</h3><p>Все 14 занятий с рабочими бланками. Первую редакцию записки к ПЗ №10 можно открыть отдельно.</p><div class="action"><a href="К сдаче/Практические занятия 1–14.pdf">Сборник PDF</a><a href="К сдаче/Практические/ПЗ 10 — Записка 0.1.pdf">Версия 0.1</a><a href="К сдаче/Протоколы.html">Протоколы</a></div></section>
-<section class="box"><h3>Аналитическая записка 1.0</h3><p>Девять разделов и 12 приложений. Внутри схемы, матрица требований, риски и протокол проверки.</p><div class="action"><a href="К сдаче/Аналитическая записка.html">Читать</a><a href="К сдаче/Аналитическая записка.pdf">PDF</a><a href="К сдаче/Вопросы комиссии.pdf">Вопросы комиссии</a></div></section>
-<section class="box"><h3>Предзащита · версия 1.0</h3><p>Шесть слайдов на пять минут. Стрелки переключают слайды, F открывает полный экран, N показывает заметки.</p><div class="action"><a href="К сдаче/Защита.html">Слайды</a><a href="К сдаче/Защита.pdf">PDF</a><a href="К сдаче/Доклад и разбор проекта.pdf">Доклад и разбор</a></div></section>
+<section class="box"><h3>Практические занятия</h3><p>16 решений, 114 бланков. В Excel указаны участники, обязанности, сроки и оценки рисков.</p><div class="action"><a href="К сдаче/Практические занятия 1–16.pdf">Сборник PDF</a><a href="К сдаче/Практические/Команда и риски.xlsx">Excel</a><a href="К сдаче/Практические/ПР 1.1 и 1.2.zip">ПР 1.1 и 1.2</a><a href="К сдаче/Протоколы.html">Протоколы</a></div></section>
+<section class="box"><h3>Аналитическая записка 1.1</h3><p>Девять разделов и 12 приложений. Внутри схемы, матрица требований, риски и протокол проверки.</p><div class="action"><a href="К сдаче/Защита 1.1/Аналитическая записка.html">Читать</a><a href="К сдаче/Защита 1.1/Аналитическая записка.pdf">PDF</a><a href="К сдаче/Вопросы комиссии.pdf">Вопросы комиссии</a></div></section>
+<section class="box"><h3>Защита проекта</h3><p>Семь слайдов на пять минут. Стрелки переключают слайды, F открывает полный экран, N показывает заметки.</p><div class="action"><a href="К сдаче/Защита 1.1/Защита.html">Слайды</a><a href="К сдаче/Защита 1.1/Защита.pdf">PDF</a><a href="К сдаче/Защита 1.1/Доклад.pdf">Доклад</a></div></section>
+<section class="box"><h3>Техническое задание</h3><p>14 разделов, 12 требований с проверками и семь приложений. Внутри схемы процесса, данных и экранов.</p><div class="action"><a href="К сдаче/Техническое задание.html">Читать</a><a href="К сдаче/Техническое задание.pdf">PDF</a></div></section>
+<section class="box"><h3>Показ прототипа</h3><p>Запустите <code>app/defense.cmd</code> в Проводнике. В матче №1 поменяйте 3∶0 на 0∶3. Проверьте, что №6 сохраняется.</p><div class="action"><a href="К сдаче/Защита 1.1/Показ прототипа.pdf">Пять экранов</a><a href="К сдаче/Практические/ПЗ 16.pdf">Сценарий</a></div></section>
+<section class="box"><h3>Пояснительные записки</h3><p>Материалы курса, пояснения команды и предыдущие версии аналитической записки.</p><div class="action"><a href="Пояснительные записки/">Папка</a><a href="К сдаче/Практические/ПЗ 10 — Записка 0.1.pdf">0.1</a><a href="К сдаче/Аналитическая записка.pdf">1.0</a><a href="К сдаче/Защита 1.1/Комплект 1.1.zip">Архив 1.1</a></div></section>
 </div>
 <section class="section"><h2>Занятия по отдельности</h2><div class="practices">${tasks}</div></section>
 <footer><span>Рахманов Абубакр Абдуалиевич &nbsp; · &nbsp; Каемов Егор Владиславович &nbsp; · &nbsp; Макиев Марат</span><span>15 декабря 2026 г.</span></footer>
@@ -42,7 +45,7 @@ for(const button of document.querySelectorAll('[data-photo]'))button.onclick=()=
 </script></body></html>`;
 async function run(){
  fs.mkdirSync(path.join(root,'К сдаче/Экраны'),{recursive:true});
- for(const [name] of samples)fs.copyFileSync(path.join(root,'tmp/qa',name+'.png'),path.join(root,'К сдаче/Экраны',name+'.png'));
+ if(process.argv.includes('--refresh'))for(const [name] of samples)fs.copyFileSync(path.join(root,'tmp/qa',name+'.png'),path.join(root,'К сдаче/Экраны',name+'.png'));
  fs.writeFileSync(output,html,'utf8');
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
