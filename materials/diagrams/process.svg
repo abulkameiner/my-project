@@ -22,7 +22,7 @@
 <text x="580" y="355.98" fill="#193854" font-weight="700" font-size="22">матч</text>
 <path d="M765 297 l38 38 -38 38 -38 -38 Z" stroke="#193854" fill="#fff1df" stroke-width="2.5"/>
 <text x="765" y="347.92" fill="#193854" font-weight="700" font-size="38">×</text>
-<text x="765" y="278.14" fill="#193854" font-weight="700" font-size="21">Финал?</text>
+<text x="700" y="278.14" fill="#193854" font-weight="700" font-size="21">Финал?</text>
 <polyline points="677,335 727,335" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
 <polyline points="765,373 765,410 580,410 580,379" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
 <text x="678" y="437.46" fill="#193854" font-weight="400" font-size="19">Нет, следующая пара</text>
@@ -38,5 +38,5 @@
 <circle cx="516" cy="557" r="22" fill="white" stroke="#193854" stroke-width="6"/>
 <polyline points="597,557 541,557" stroke="#215b76" stroke-width="2.6" fill="none" marker-end="url(#arrow)"/>
 <text x="516" y="618.80" fill="#193854" font-weight="400" font-size="20">Итог виден</text>
-<text x="145" y="182.46" fill="#193854" font-weight="400" font-size="19">Список готов</text>
+<text x="145" y="198.46" fill="#193854" font-weight="400" font-size="19">Список готов</text>
 </g></svg>
