@@ -316,6 +316,8 @@
  .catalog-card:hover .card-bottom svg:last-child{transform:translateX(3px)}
  .feature footer a:hover svg{transform:translate(2px,-2px)}
 }
+#editor .match-state small{margin-left:12px;color:var(--muted);font-size:12px}
+#impact .notice{overflow-wrap:anywhere;line-height:1.45}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{transition:none!important;animation:none!important}
  button:active{transform:none}

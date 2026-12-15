@@ -177,7 +177,7 @@ function openMatch(id,editing=false){
  const caption=`${h(roundName(m.round,t.matches.at(-1).round))}${m.court?' · '+h(m.court):''}${m.time?' · '+h(m.time):''}`;
  modal(editing?'Исправление результата':'Матч № '+String(m.id).padStart(2,'0'),`
  <div id="editor" data-id="${id}">
- <div class="match-state">${status(m)}</div><div class="score-area">${scoreBox(m,'A',edit)}${scoreBox(m,'B',edit)}</div>
+   <div class="match-state">${status(m)}${admin()&&m.status==='finished'?'<small>Версия турнира '+t.revision+'</small>':''}</div><div class="score-area">${scoreBox(m,'A',edit)}${scoreBox(m,'B',edit)}</div>
  ${m.winner&&!editing?`<p class="win">${icon('Trophy')} ${h(name(m.winner))} ${m.status==='bye'?'проходит без игры':m.round===t.matches.at(-1).round?'выигрывает турнир':'проходит дальше'}</p>`:''}
  ${m.status==='waiting'?'<p class="note">Счёт станет доступен, когда определятся оба участника.</p>':''}
  ${editing?`<label class="field">Причина исправления<input id="reason" maxlength="200" placeholder="Например, судья перепутал стороны"></label><div id="impact"></div><div class="row foot">${btn('backMatch','Назад')}${btn('preview','Проверить изменения','Scan','hot')}</div>`:
@@ -252,7 +252,18 @@ async function writeMatch(action,id){
  const data=await request(tourPath()+'/matches/'+id,payload);
  if(action==='preview'){
   if(!$('#impact')||JSON.stringify(getScores())!==JSON.stringify({scoreA:payload.scoreA,scoreB:payload.scoreB}))return;
-  $('#impact').innerHTML=`<div class="notice ${data.affected.length?'warn':''}">${data.winnerChanged?'Победитель изменится. ':'Победитель останется прежним. '}${data.affected.length?'Будут сброшены результаты матчей '+data.affected.map(n=>'№'+n).join(', ')+'. Остальная ветвь сохранится.':'Другие результаты сохранятся.'}</div>`;
+  const m=match(id), winner=name(payload.scoreA>payload.scoreB?m.a:m.b);
+  const next=t.matches.find(x=>x.round===m.round+1&&x.position===Math.ceil(m.position/2));
+  const message=[data.winnerChanged?'Победитель изменится.':'Победитель останется прежним.'];
+  if(!next)message.push('Чемпион после подтверждения — '+winner+'.');
+  else {
+   message.push(winner+' займёт '+(m.position%2?'первое':'второе')+' место в паре матча №'+next.id+'.');
+   if(t.champion)message.push(data.affected.includes(t.matches.at(-1).id)
+    ?'Чемпион определится после повторного финала.':'Чемпион сохранится — '+name(t.champion)+'.');
+   else message.push('Чемпион пока не определён.');
+  }
+  message.push(data.affected.length?'Будут сброшены результаты матчей '+data.affected.map(n=>'№'+n).join(', ')+'. Остальная ветвь сохранится.':'Другие результаты сохранятся.');
+  $('#impact').innerHTML=`<div role="status" class="notice ${data.affected.length?'warn':''}">${h(message.join(' '))}</div>`;
   const b=$('[data-act="preview"]');b.dataset.act='correct';b.innerHTML=icon('Check')+'Подтвердить';
   return;
  }
